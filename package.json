@@ -1,0 +1,15 @@
+{
+  "name": "cut-the-slop",
+  "version": "0.1.0",
+  "description": "OpenCode plugin that cuts replies off at a character limit and makes the model rewrite shorter",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:rnovatorov/cut-the-slop",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "files": ["index.ts"],
+  "dependencies": {
+    "@opencode/plugin": "^2.4.4"
+  }
+}
