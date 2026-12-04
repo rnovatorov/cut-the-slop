@@ -52,6 +52,7 @@ export default Plugin.define({
       replyToID: string,
       text: string,
     ) {
+      if (controller.signal.aborted) return;
       await ctx.session.prompt({
         sessionID,
         id: `msg_cutslop_${replyToID}_${attempts.get(sessionID)}`,

@@ -274,6 +274,15 @@ test("skips subagents and sessions in other directories", async () => {
   expect(run.names()).toEqual([]);
 });
 
+test("sends nothing after the plugin is shut down", async () => {
+  const run = await start();
+  for (const id of ["msg_1", "msg_2", "msg_3"]) await cut(run, id);
+  run.dispose();
+  run.decide().allow();
+  await settle();
+  expect(run.prompts).toHaveLength(2);
+});
+
 test.each(["chars", "attempts", "template"])("refuses to load without %s", async (key) => {
   await expect(start({ [key]: undefined })).rejects.toThrow(`set "${key}"`);
 });
