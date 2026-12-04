@@ -92,6 +92,7 @@ export default Plugin.define({
           attempts.set(sessionID, 0);
           await sendRewrite(sessionID, replyToID, text);
         } catch {
+          // denied, or the rewrite could not be sent: stop here
         } finally {
           if (asks.get(sessionID) === ask) asks.delete(sessionID);
         }
