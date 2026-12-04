@@ -18,7 +18,7 @@ export default Plugin.define({
       return value;
     };
     const isCount = (value: unknown): value is number =>
-      typeof value === "number" && value > 0;
+      typeof value === "number" && Number.isInteger(value) && value > 0;
     const isText = (value: unknown): value is string =>
       typeof value === "string" && value.trim().length > 0;
     const limit = required("chars", isCount);

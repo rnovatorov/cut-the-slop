@@ -291,6 +291,7 @@ test.each([
   { chars: 0 },
   { chars: -5 },
   { chars: "10" },
+  { attempts: 1.5 },
   { template: "   " },
 ])("refuses invalid option %j", async (options) => {
   await expect(start(options)).rejects.toThrow("cut-the-slop");
