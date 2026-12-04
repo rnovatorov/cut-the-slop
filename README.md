@@ -5,7 +5,7 @@ An [OpenCode](https://opencode.ai) plugin that cuts a turn off as soon as its vi
 ## Install
 
 ```
-opencode plugin add github:rnovatorov/cut-the-slop#v0.1.0
+opencode plugin add github:rnovatorov/cut-the-slop#v0.2.0
 ```
 
 ## Options
@@ -17,7 +17,7 @@ opencode plugin add github:rnovatorov/cut-the-slop#v0.1.0
   "plugins": [
     {
       // a git tag: stays on that release until you change it
-      "package": "github:rnovatorov/cut-the-slop#v0.1.0",
+      "package": "github:rnovatorov/cut-the-slop#v0.2.0",
       // all three options are required
       "options": {
         // character limit per turn, unicode characters
