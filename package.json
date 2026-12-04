@@ -8,7 +8,9 @@
   "exports": {
     ".": "./index.ts"
   },
-  "files": ["index.ts"],
+  "files": [
+    "index.ts"
+  ],
   "scripts": {
     "check": "tsc --noEmit",
     "format": "prettier --write .",

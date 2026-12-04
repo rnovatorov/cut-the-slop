@@ -12,7 +12,8 @@ const TEMPLATE = "Over {count}, limit {limit}";
 type Call = [name: string, arg?: unknown];
 
 const settle = async (rounds = 6) => {
-  for (let i = 0; i < rounds; i++) await new Promise((done) => setTimeout(done, 0));
+  for (let i = 0; i < rounds; i++)
+    await new Promise((done) => setTimeout(done, 0));
 };
 
 async function start(options: Record<string, unknown> = {}) {
@@ -25,7 +26,10 @@ async function start(options: Record<string, unknown> = {}) {
   let wake: (() => void) | undefined;
   let decide: { allow(): void; deny(): void } | undefined;
   const aborted = { signal: new AbortController().signal };
-  const sessions: Record<string, { parentID?: string; location: { directory: string } }> = {
+  const sessions: Record<
+    string,
+    { parentID?: string; location: { directory: string } }
+  > = {
     [S]: { location: { directory: DIR } },
   };
   const ctx: any = {
@@ -59,11 +63,16 @@ async function start(options: Record<string, unknown> = {}) {
           return {
             next: () =>
               new Promise((resolve) => {
-                signal.addEventListener("abort", () => resolve({ done: true }), {
-                  once: true,
-                });
+                signal.addEventListener(
+                  "abort",
+                  () => resolve({ done: true }),
+                  {
+                    once: true,
+                  },
+                );
                 const take = () => {
-                  if (queue.length) resolve({ value: queue.shift(), done: false });
+                  if (queue.length)
+                    resolve({ value: queue.shift(), done: false });
                   else wake = take;
                 };
                 take();
@@ -99,9 +108,15 @@ async function start(options: Record<string, unknown> = {}) {
 }
 
 const delta = (text: string, messageID = "msg_reply") =>
-  ["session.text.delta", { delta: text, assistantMessageID: messageID }] as const;
+  [
+    "session.text.delta",
+    { delta: text, assistantMessageID: messageID },
+  ] as const;
 
-const cut = async (run: Awaited<ReturnType<typeof start>>, messageID = "msg_reply") => {
+const cut = async (
+  run: Awaited<ReturnType<typeof start>>,
+  messageID = "msg_reply",
+) => {
   run.emit("session.execution.started");
   await settle();
   run.emit(...delta("0123456789a", messageID));
@@ -110,10 +125,17 @@ const cut = async (run: Awaited<ReturnType<typeof start>>, messageID = "msg_repl
   await settle();
 };
 
-const userMessage = (run: Awaited<ReturnType<typeof start>>, metadata?: Record<string, unknown>) => {
+const userMessage = (
+  run: Awaited<ReturnType<typeof start>>,
+  metadata?: Record<string, unknown>,
+) => {
   run.emit("session.inbox.enqueued", {
     inboxID: "msg_user",
-    item: { type: "user", payload: { text: "hi", metadata }, delivery: "steer" },
+    item: {
+      type: "user",
+      payload: { text: "hi", metadata },
+      delivery: "steer",
+    },
   });
 };
 
@@ -156,12 +178,7 @@ test("stops rewriting at the limit and asks the human", async () => {
   const run = await start();
   await cut(run, "msg_1");
   await cut(run, "msg_2");
-  expect(run.names()).toEqual([
-    "interrupt",
-    "prompt",
-    "interrupt",
-    "prompt",
-  ]);
+  expect(run.names()).toEqual(["interrupt", "prompt", "interrupt", "prompt"]);
   await cut(run, "msg_3");
   expect(run.names().slice(-2)).toEqual(["interrupt", "assert"]);
   expect(run.prompts).toHaveLength(2);
@@ -224,7 +241,10 @@ test("a turn that ends over the limit on its own is rewritten", async () => {
       id: "msg_reply",
       type: "assistant",
       time: { created: 2 },
-      content: [{ type: "text", text: "01234" }, { type: "text", text: "56789a" }],
+      content: [
+        { type: "text", text: "01234" },
+        { type: "text", text: "56789a" },
+      ],
     },
   ];
   run.emit("session.execution.succeeded");
@@ -283,9 +303,12 @@ test("sends nothing after the plugin is shut down", async () => {
   expect(run.prompts).toHaveLength(2);
 });
 
-test.each(["chars", "attempts", "template"])("refuses to load without %s", async (key) => {
-  await expect(start({ [key]: undefined })).rejects.toThrow(`set "${key}"`);
-});
+test.each(["chars", "attempts", "template"])(
+  "refuses to load without %s",
+  async (key) => {
+    await expect(start({ [key]: undefined })).rejects.toThrow(`set "${key}"`);
+  },
+);
 
 test.each([
   { chars: 0 },
