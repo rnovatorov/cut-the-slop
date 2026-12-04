@@ -9,7 +9,14 @@
     ".": "./index.ts"
   },
   "files": ["index.ts"],
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
   "dependencies": {
     "@opencode/plugin": "^2.4.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "typescript": "^5.9"
   }
 }
