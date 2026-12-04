@@ -57,6 +57,7 @@ export default Plugin.define({
         id: `msg_cutslop_${replyToID}_${attempts.get(sessionID)}`,
         text,
         metadata: { [MARK]: true },
+        delivery: "queue",
       });
     }
 

@@ -137,6 +137,7 @@ test("a cut asks for a rewrite with the template filled in", async () => {
   expect(run.prompts[0]).toMatchObject({
     id: "msg_cutslop_msg_reply_1",
     metadata: { [MARK]: true },
+    delivery: "queue",
   });
 });
 
