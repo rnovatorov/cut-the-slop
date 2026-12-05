@@ -25,7 +25,7 @@ opencode plugin add github:rnovatorov/cut-the-slop#v0.2.0
         // retries before the plugin asks whether to continue
         "attempts": 3,
         // text sent to the model, with {count} and {limit} filled in
-        "template": "Your reply is limited to {limit} characters. Cut the slop.",
+        "template": "Your reply was automatically classified as a wall of slop. Please use your intelligence to compress the answer and focus on the essential.",
       },
     },
   ],
